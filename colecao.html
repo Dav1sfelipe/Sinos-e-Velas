@@ -38,9 +38,6 @@
             <h2 class="section-title">Coleção Sinos e Velas</h2>
             <div class="interactive-section">
                 <div class="interactive-box">
-                    <button class="btn-interactive" id="btn-personalize">Personalizar Produto</button>
-                </div>
-                <div class="interactive-box">
                     <a class="btn-interactive" id="btn-contact" href="https://wa.me/5511963437508?text=Olá%21%20Gostaria%20de%20saber%20mais%20sobre%20os%20produtos." target="_blank" rel="noopener noreferrer">Fale Conosco</a>
                 </div>
             </div>
@@ -209,55 +206,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Modal para Personalizar -->
-    <div id="modal-personalize" class="modal">
-        <div class="modal-content glass-effect">
-            <span class="close" id="close-personalize">&times;</span>
-            <h2>Personalize Seu Produto</h2>
-            <p>Escolha fragrâncias, cores e detalhes para criar um produto único.</p>
-            <form id="personalizeForm">
-                <label for="fragrancia">Fragrância:</label>
-                <select id="fragrancia" name="fragrancia">
-                    <option>Maracujá</option>
-                    <option>Coco</option>
-                    <option>Rosa</option>
-                    <option>Lavanda</option>
-                    <option>Baunilha</option>
-                </select>
-
-                <label for="embalagem-cor">Cor / Embalagem:</label>
-                <select id="embalagem-cor" name="embalagem-cor">
-                    <option>Branco clássico</option>
-                    <option>Natural rústico</option>
-                    <option>Dourado luxo</option>
-                    <option>Rosa delicado</option>
-                    <option>Verde suave</option>
-                </select>
-                
-                
-                <label for="quantidade">Quantidade:</label>
-                <input type="number" id="quantidade" name="quantidade" min="1" value="1">
-                
-                <div class="checkbox-group">
-                    <input type="checkbox" id="embalagem" name="embalagem">
-                    <label for="embalagem">Embalagem para presente</label>
-                    
-                </div>
-                
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required placeholder="seu@email.com">
-        
-                <label for="telefone">Telefone:</label>
-                <input type="tel" id="telefone" name="telefone" required placeholder="(11) 99999-9999">
-                <label for="mensagem">Mensagem personalizada:</label>
-                <textarea id="mensagem" name="mensagem" rows="4" placeholder="Digite um nome ou frase especial..."></textarea>
-
-                <div id="personalizeConfirmation" class="modal-confirmation" aria-live="polite"></div>
-                <button type="submit" class="btn-primary">Enviar Pedido</button>
-            </form>
-        </div>
-    </div>
 
     <!-- Modal para Contato -->
     <div id="modal-contact" class="modal">

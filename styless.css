@@ -31,6 +31,13 @@ body {
   overflow-x: hidden;
 }
 
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 /* Efeito de vidro */
 .glass-effect {
   background: rgba(250, 248, 245, 0.7);
@@ -43,8 +50,9 @@ body {
 /* Container */
 .container {
   max-width: 1400px;
+  width: 100%;
   margin: 0 auto;
-  padding: 0 40px;
+  padding: 0 24px;
 }
 
 /* Navigation */
@@ -165,11 +173,16 @@ body {
   z-index: 0;
 }
 
-.hero-image img {
+.hero-image img,
+.hero-image video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
+}
+
+.hero-image video {
+  animation: heroBackgroundPan 24s ease-in-out infinite alternate;
 }
 
 .hero-overlay {
@@ -186,9 +199,24 @@ body {
 }
 
 .hero-card {
+  position: relative;
+  top: 55px;
   padding: 60px 80px;
   border-radius: 20px;
   max-width: 700px;
+  background: rgba(250, 248, 245, 0.3);
+  transform: translateX(62px);
+}
+
+@media (min-width: 769px) {
+  .hero {
+    justify-content: flex-start;
+    padding-left: 24px;
+  }
+
+  .hero-card {
+    transform: none;
+  }
 }
 
 .hero-title {
@@ -203,7 +231,7 @@ body {
 
 .hero-subtitle {
   font-size: 18px;
-  color: var(--color-warm-gray);
+  color: #5b5246;
   margin-bottom: 40px;
   font-weight: 300;
   letter-spacing: 0.5px;
@@ -247,7 +275,7 @@ body {
 }
 
 .section-label.light {
-  color: var(--color-sand);
+  color: var(--color-dark-gray);
 }
 
 .section-title {
@@ -329,7 +357,7 @@ body {
 
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 48px;
 }
 
@@ -340,11 +368,16 @@ body {
 }
 
 .centered-card {
-  width: 408px;
-  flex-shrink: 0;
+  flex: 0 0 calc(33.333333% - 32px);
+  width: calc(33.333333% - 32px);
+  max-width: calc(33.333333% - 32px);
 }
 
 .product-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
   background: white;
   border-radius: 12px;
   overflow: hidden;
@@ -359,161 +392,27 @@ body {
 
 .product-image {
   position: relative;
-  height: 400px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   background-color: #f9f4ee;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .product-image img {
   /* Estilo geral para as imagens dos produtos */
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
   transition: transform 0.6s ease;
 }
 
-.product-card-morango .product-image {
-  /* Estilo específico para o card do morango */
-  height: 400px;
+.collection .products-grid .product-image img {
+  position: static;
   width: 100%;
-}
-
-.product-card-morango .product-image img {
-  /* Ajuste para a imagem do morango */
-  width: 120%;
-  height: auto;
-  object-fit: contain;
-  position: relative;
-  left: -10px;
-}
-
-.product-card-morango .product-image img {
-  /* Estilo para a imagem do morango */
-  object-fit: contain;
-}
-
-.product-card-pipoca .product-image img {
-  /* Estilo específico para a imagem do pipoca */
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  position: relative;
-  left: -10px;
-}
-
-.products-grid.product-card-vela-amarela .product-image img {
-  /* Estilo específico para a imagem da vela amarela */
-  width: 110%;
-  height: auto;
-  object-fit: contain;
-  position: relative;
-  right: -20px;
-}
-
-.product-card.product-card-vela-coco .product-image img {
-  /* Estilo específico para a imagem da vela coco */
-  width: 120%;
-  height: auto;
-  object-fit: contain;
-  position: relative;
-  left: -10px;
-}
-
-.product-card.product-card-vela-chiclete .product-image img {
-  /* Estilo específico para a imagem da vela chiclete */
-  width: 101%;
-  height: auto;
-  object-fit: contain;
-  position: relative;
-  left: -2px;
-  top: 2px;
-}
-
-.product-card.product-card-sabonete-maracuja .product-image img {
-  /* Estilo específico para a imagem do sabonete de maracujá */
-  width: 110%;
-  height: 190%;
-  object-fit: contain;
-  position: relative;
-  left: 11px;
-  top: -110px;
-}
-
-.product-card.product-card-cheiro-cacho .product-image img {
-  width: 108%;
-  height: 190%;
-  object-fit: contain;
-  position: relative;
-  left: 11px;
-  top: 3px;
-}
-
-.product-card.product-card-reserva2 .product-image img {
-  /* Estilo específico para a imagem do sabonete de chocolate */
-  width: 110%;
-  height: auto;
-  object-fit: contain;
-  position: relative;
-  left: -10px;
-  top: -100px;
-}
-
-.product-card.product-card-reserva3 .product-image img {
-  /* Estilo específico para a imagem do sabonete rosa */
-  width: 100%;
-  height: auto;
-  object-fit: contain; /* Mantém a proporção da imagem */
-  position: relative;
-}
-
-.product-card.product-card-perfume-arabe .product-image img {
-  /* Estilo específico para a imagem do perfume árabe */
-  width: 100%;
-  height: auto;
-  object-fit: contain; /* Mantém a proporção da imagem */
-  position: relative;
-}
-
-.product-card.product-card-perfume-laço .product-image img {
-  /* Estilo específico para a imagem do perfume laço */
-  width: 102%;
-  height: auto;
-  object-fit: contain; /* Mantém a proporção da imagem */
-  position: relative;
-}
-
-.product-card.product-card-perfume-basico .product-image img {
-  /* Estilo específico para a imagem do perfume básico */
-  width: 102%;
-  height: auto;
-  object-fit: contain; /* Mantém a proporção da imagem */
-  position: relative;
-}
-/*fim da aba de sabonetes basicos, e inicio da aba de sabonetes personalzados*/
-
-.product-card.product-card-sabonete-lilo-e-stitch .product-image img {
-  /* Estilo específico para a imagem do sabonete lilo e stitch */
-  width: 100%;
-  top: -100px;
-  height: auto;
-  object-fit: contain; /* Mantém a proporção da imagem */
-  position: relative;
-}
-
-.product-card.product-card-sabonete-lilo-quadrado .product-image img {
-  /* Estilo específico para a imagem do sabonete lilo quadrado */
-  width: 100%;
-  height: auto;
-  object-fit: contain; /* Mantém a proporção da imagem */
-  position: relative;
-  top: -70px;
-}
-
-.products-grid.product-card-vela-amarela .product-image img {
-  top: 80px;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .section-description.titulo-sabonetes {
@@ -572,6 +471,10 @@ body {
 }
 
 .product-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 240px;
   padding: 32px;
 }
 
@@ -588,13 +491,6 @@ body {
   color: var(--color-warm-gray);
   line-height: 1.6;
   margin-bottom: 20px;
-}
-
-.product-price {
-  font-family: var(--font-serif);
-  font-size: 24px;
-  color: var(--color-gold-matte);
-  font-weight: 500;
 }
 
 /* Sensory Experience Section */
@@ -646,8 +542,8 @@ body {
 .sensory-text p {
   font-size: 18px;
   line-height: 1.8;
-  color: var(--color-sand);
-  font-weight: 300px;
+  color: var(--color --color-dark-gray);
+  font-weight: 300;
 }
 
 /* Testimonials Section */
@@ -1011,6 +907,15 @@ body {
 }
 
 /* Animations */
+@keyframes heroBackgroundPan {
+  from {
+    transform: scale(1.12) translateX(-2.5%);
+  }
+  to {
+    transform: scale(1.12) translateX(2.5%);
+  }
+}
+
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -1019,6 +924,12 @@ body {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image video {
+    animation: none;
   }
 }
 
@@ -1032,6 +943,12 @@ body {
   .products-grid,
   .testimonials-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .centered-card {
+    flex: 0 0 calc(50% - 24px);
+    width: calc(50% - 24px);
+    max-width: calc(50% - 24px);
   }
 
   .about-features {
@@ -1072,8 +989,23 @@ body {
     font-size: 42px;
   }
 
+  .hero-subtitle {
+    font-size: 16px;
+  }
+
   .hero-card {
-    padding: 40px;
+    padding: 40px 24px;
+    transform: translateX(24px);
+  }
+
+  .product-info {
+    padding: 24px;
+  }
+
+  .product-button,
+  .cta-button {
+    width: 100%;
+    max-width: 100%;
   }
 
   .products-grid,
@@ -1082,9 +1014,23 @@ body {
     grid-template-columns: 1fr;
   }
 
+  .products-grid-center {
+    display: grid;
+  }
+
+  .centered-card {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+  }
+
   .footer-content {
     grid-template-columns: 1fr;
     gap: 40px;
+  }
+
+  .about-text p {
+    font-size: 17px;
   }
 
   .container .nav-container {
@@ -1097,12 +1043,43 @@ body {
     font-size: 32px;
   }
 
+  .hero-subtitle {
+    font-size: 15px;
+  }
+
   .section-title {
-    font-size: 36px;
+    font-size: 32px;
   }
 
   .hero-card {
-    padding: 32px 24px;
+    padding: 32px 20px;
+  }
+
+  .section-description {
+    font-size: 15px;
+    padding: 0 10px;
+  }
+
+  .product-info h3 {
+    font-size: 24px;
+  }
+
+  .testimonial-text {
+    font-size: 15px;
+  }
+
+  .whatsapp-button {
+    width: 100%;
+    justify-content: center;
+    padding: 15px 20px;
+  }
+
+  .nav-menu {
+    width: 85%;
+  }
+
+  .footer-brand h3 {
+    font-size: 20px;
   }
 }
 
@@ -1140,12 +1117,19 @@ body {
 
 .explorar-mais {
   position: relative;
-  left: 142%;
-  margin-top: 15px;
+  left: auto;
+  width: 100%;
+  max-width: 320px;
+  margin: 30px auto 0;
+  display: flex;
+  justify-content: center;
+  grid-column: 1 / -1;
+  justify-self: center;
 }
 .explorar-mais .product-button {
   background: var(--color-gold-matte);
   color: white;
+  width: 100%;
 }
 .explorar-mais .product-button:hover {
   background: var(--color-gold);
@@ -1153,7 +1137,8 @@ body {
 }
 /*sessão interativa dos botoes "personalizar" e "fale conosco"*/
 .interactive-box {
-  width: 408px;
+  width: 100%;
+  max-width: 408px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1162,8 +1147,9 @@ body {
 
 .interactive-section {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 48px;
+  gap: 24px;
   margin-bottom: 60px;
 }
 
@@ -1195,7 +1181,6 @@ body {
   height: 100%;
   background-color: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(5px);
-  display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
@@ -1212,18 +1197,6 @@ body {
   margin: 0 auto;
   max-height: calc(100vh - 60px);
   overflow-y: auto;
-}
-
-.modal-confirmation {
-  margin: 16px 0 0;
-  padding: 14px 16px;
-  border-radius: 10px;
-  background: rgba(44, 180, 29, 0.12);
-  border: 1px solid rgba(79, 221, 82, 0.35);
-  color: var(--color-dark-gray);
-  font-size: 15px;
-  line-height: 1.5;
-  display: none;
 }
 
 .close {

@@ -153,26 +153,8 @@ window.addEventListener('scroll', () => {
 });
 
 // Modal functionality
-const modalPersonalize = document.getElementById('modal-personalize');
 const modalContact = document.getElementById('modal-contact');
-const btnPersonalize = document.getElementById('btn-personalize');
-const btnContact = document.getElementById('btn-contact');
-const closePersonalize = document.getElementById('close-personalize');
 const closeContact = document.getElementById('close-contact');
-
-// Open modals
-if (btnPersonalize && modalPersonalize) {
-  btnPersonalize.addEventListener('click', () => {
-    modalPersonalize.style.display = 'block';
-  });
-}
-
-// Close modals
-if (closePersonalize && modalPersonalize) {
-  closePersonalize.addEventListener('click', () => {
-    modalPersonalize.style.display = 'none';
-  });
-}
 
 if (closeContact && modalContact) {
   closeContact.addEventListener('click', () => {
@@ -180,62 +162,8 @@ if (closeContact && modalContact) {
   });
 }
 
-const personalizeForm = document.getElementById('personalizeForm');
-const personalizeConfirmation = document.getElementById('personalizeConfirmation');
-if (personalizeForm && personalizeConfirmation) {
-  personalizeForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-
-    const formData = new FormData(personalizeForm);
-    const data = {
-      fragrancia: formData.get('fragrancia'),
-      embalagem_cor: formData.get('embalagem-cor'),
-      email: formData.get('email'),
-      telefone: formData.get('telefone'),
-      quantidade: formData.get('quantidade'),
-      embalagem: formData.get('embalagem') === 'on',
-      mensagem: formData.get('mensagem') || '',
-    };
-
-    personalizeConfirmation.textContent = 'Enviando pedido...';
-    personalizeConfirmation.style.display = 'block';
-    personalizeConfirmation.style.background = 'rgba(239, 220, 179, 0.25)';
-    personalizeConfirmation.style.color = 'var(--color-dark-gray)';
-
-    try {
-      const response = await fetch('/personalize', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.error || 'Erro ao enviar pedido');
-      }
-
-      personalizeConfirmation.textContent =
-        'Pedido enviado com sucesso! Em breve nossa equipe entrará em contato.';
-      personalizeConfirmation.style.background = 'rgba(201, 168, 106, 0.16)';
-      personalizeForm.reset();
-    } catch (error) {
-      personalizeConfirmation.textContent = 'Não foi possível enviar o pedido. Tente novamente.';
-      personalizeConfirmation.style.background = 'rgba(216, 114, 127, 0.18)';
-      console.error('Erro ao enviar pedido:', error);
-    }
-
-    setTimeout(() => {
-      personalizeConfirmation.textContent = '';
-      personalizeConfirmation.style.display = 'none';
-    }, 6000);
-  });
-}
-
 // Close modal when clicking outside
 window.addEventListener('click', (event) => {
-  if (event.target === modalPersonalize) {
-    modalPersonalize.style.display = 'none';
-  }
   if (event.target === modalContact) {
     modalContact.style.display = 'none';
   }
