@@ -1,132 +1,166 @@
 const express = require('express');
+const { rateLimit } = require('express-rate-limit');
 const sqlite3 = require('sqlite3').verbose();
+const fs = require('fs');
 const path = require('path');
 
 const app = express();
-
-// Middleware para parsear JSON
-app.use(express.json());
-
-// Servir arquivos estáticos (HTML, CSS, JS)
-app.use(express.static(path.join(__dirname)));
-
-// Conectar ao banco SQLite (cria arquivo se não existir)
-const db = new sqlite3.Database('./database.db', (err) => {
-  if (err) {
-    console.error('Erro ao conectar ao banco:', err);
-  }
-});
-
-// Criar tabela newsletter (execute isso uma vez)
-db.run(
-  `CREATE TABLE IF NOT EXISTS newsletter (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  email TEXT UNIQUE NOT NULL,
-  data_inscricao DATETIME DEFAULT CURRENT_TIMESTAMP
-)`,
-  (err) => {
-    if (err) {
-      console.error('Erro ao criar tabela:', err);
-    }
-  },
+const port = Number(process.env.PORT || 3000);
+const railwayVolumePath = process.env.RAILWAY_VOLUME_MOUNT_PATH;
+const databasePath = path.resolve(
+  process.env.DATABASE_PATH ||
+    (railwayVolumePath
+      ? path.join(railwayVolumePath, 'database.db')
+      : path.join(__dirname, 'database.db')),
 );
 
-// Criar tabela de pedidos de personalização
-db.run(
-  `CREATE TABLE IF NOT EXISTS product_customizations (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  fragrancia TEXT NOT NULL,
-  embalagem_cor TEXT NOT NULL,
-  email TEXT NOT NULL,
-  telefone TEXT NOT NULL,
-  quantidade INTEGER NOT NULL,
-  embalagem_presente INTEGER NOT NULL DEFAULT 0,
-  mensagem TEXT,
-  data_pedido DATETIME DEFAULT CURRENT_TIMESTAMP
-)`,
-  (err) => {
-    if (err) {
-      console.error('Erro ao criar tabela product_customizations:', err);
-    }
-  },
-);
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  throw new Error('PORT deve ser um número entre 1 e 65535');
+}
 
-db.all(`PRAGMA table_info(product_customizations)`, (err, columns) => {
-  if (!err && columns) {
-    const names = columns.map((col) => col.name);
-    if (!names.includes('email')) {
-      db.run(`ALTER TABLE product_customizations ADD COLUMN email TEXT`);
-    }
-    if (!names.includes('telefone')) {
-      db.run(`ALTER TABLE product_customizations ADD COLUMN telefone TEXT`);
-    }
-  }
-});
-
-// Endpoint para salvar email na newsletter
-app.post('/subscribe', (req, res) => {
-  const { email, name } = req.body;
-
-  if (!email) {
-    return res.status(400).json({ error: 'Email é obrigatório' });
-  }
-
-  db.run(`INSERT INTO newsletter (email) VALUES (?)`, [email], function (err) {
-    if (err) {
-      if (err.message.includes('UNIQUE constraint failed')) {
-        return res.status(400).json({ error: 'Este email já está inscrito' });
-      }
-      return res.status(500).json({ error: 'Erro ao salvar: ' + err.message });
-    }
-    res.json({ message: 'Inscrito com sucesso!', id: this.lastID });
-  });
-});
-
-// Endpoint para salvar pedido de personalização
-app.post('/personalize', (req, res) => {
-  const { fragrancia, embalagem_cor, email, telefone, quantidade, embalagem, mensagem } = req.body;
-
-  if (!fragrancia || !embalagem_cor || !email || !telefone || !quantidade) {
-    return res.status(400).json({
-      error: 'Fragrância, cor/embalagem, email, telefone e quantidade são obrigatórios',
-    });
-  }
-
-  const embalagemPresente = embalagem ? 1 : 0;
-  const quantidadeInt = parseInt(quantidade, 10) || 1;
-
-  db.run(
-    `INSERT INTO product_customizations (fragrancia, embalagem_cor, email, telefone, quantidade, embalagem_presente, mensagem) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-    [
-      fragrancia,
-      embalagem_cor,
-      email,
-      telefone,
-      quantidadeInt,
-      embalagemPresente,
-      mensagem || null,
-    ],
-    function (err) {
-      if (err) {
-        return res.status(500).json({ error: 'Erro ao salvar pedido: ' + err.message });
-      }
-      res.json({ message: 'Pedido de personalização salvo com sucesso!', id: this.lastID });
-    },
+if (process.env.NODE_ENV === 'production' && !process.env.DATABASE_PATH && !railwayVolumePath) {
+  throw new Error(
+    'Configure DATABASE_PATH ou conecte um volume persistente do Railway em produção',
   );
+}
+
+if (process.env.TRUST_PROXY_HOPS !== undefined) {
+  const trustProxyHops = Number(process.env.TRUST_PROXY_HOPS);
+  if (!Number.isInteger(trustProxyHops) || trustProxyHops < 0) {
+    throw new Error('TRUST_PROXY_HOPS deve ser um número inteiro não negativo');
+  }
+  app.set('trust proxy', trustProxyHops);
+}
+
+app.disable('x-powered-by');
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  res.setHeader(
+    'Content-Security-Policy',
+    [
+      "default-src 'self'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "frame-ancestors 'none'",
+      "object-src 'none'",
+      "img-src 'self' data: https:",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com",
+      "font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com",
+      "script-src 'self' https://cdnjs.cloudflare.com",
+      "media-src 'self' https://assets.mixkit.co",
+      "connect-src 'self'",
+    ].join('; '),
+  );
+  next();
+});
+app.use(express.json({ limit: '10kb' }));
+
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get(['/index.html', '/colecao.html', '/styless.css', '/script.js'], (req, res, next) =>
+  res.sendFile(path.join(__dirname, req.path.slice(1)), next),
+);
+app.use(
+  '/assets',
+  express.static(path.join(__dirname, 'assets'), { dotfiles: 'deny', index: false }),
+);
+app.use(
+  '/animation',
+  express.static(path.join(__dirname, 'ANIMAÇÃO'), { dotfiles: 'deny', index: false }),
+);
+
+const subscribeLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Muitas tentativas. Tente novamente mais tarde.' },
 });
 
-// Endpoint para obter todos os pedidos de personalização
-app.get('/personalizations', (req, res) => {
-  db.all(`SELECT * FROM product_customizations ORDER BY data_pedido DESC`, (err, rows) => {
+app.get('/healthz', (req, res) => {
+  req.app.locals.db.get('SELECT 1', (err) => {
     if (err) {
-      return res.status(500).json({ error: err.message });
+      console.error('Falha ao verificar o banco de dados:', err);
+      return res.status(503).json({ status: 'unavailable' });
     }
-    res.json(rows);
+    return res.json({ status: 'ok' });
   });
 });
 
-// Iniciar servidor
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Servidor rodando em http://localhost:${PORT}`);
+app.post('/subscribe', subscribeLimiter, (req, res) => {
+  const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ error: 'Informe um email válido' });
+  }
+
+  req.app.locals.db.run('INSERT INTO newsletter (email) VALUES (?)', [email], function (err) {
+    if (err && err.code === 'SQLITE_CONSTRAINT') {
+      return res.status(409).json({ error: 'Este email já está inscrito' });
+    }
+    if (err) {
+      console.error('Falha ao salvar inscrição na newsletter:', err);
+      return res.status(500).json({ error: 'Não foi possível concluir a inscrição' });
+    }
+    return res.status(201).json({ message: 'Inscrito com sucesso!' });
+  });
+});
+
+app.use((req, res) => {
+  res.status(404).json({ error: 'Não encontrado' });
+});
+
+app.use((err, req, res, next) => {
+  const status = err.status === 413 ? 413 : err.status === 400 ? 400 : 500;
+  if (status === 500) {
+    console.error('Falha ao processar requisição:', err);
+  }
+  if (res.headersSent) {
+    return next(err);
+  }
+  return res
+    .status(status)
+    .json({ error: status === 413 ? 'Requisição muito grande' : 'Requisição inválida' });
+});
+
+function openDatabase(filename) {
+  return new Promise((resolve, reject) => {
+    const db = new sqlite3.Database(filename, (err) => {
+      if (err) {
+        return reject(err);
+      }
+      return resolve(db);
+    });
+  });
+}
+
+function runDatabaseStatement(db, statement) {
+  return new Promise((resolve, reject) => {
+    db.run(statement, (err) => (err ? reject(err) : resolve()));
+  });
+}
+
+async function start() {
+  fs.mkdirSync(path.dirname(databasePath), { recursive: true });
+  const db = await openDatabase(databasePath);
+  await runDatabaseStatement(
+    db,
+    `CREATE TABLE IF NOT EXISTS newsletter (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      email TEXT UNIQUE NOT NULL,
+      data_inscricao DATETIME DEFAULT CURRENT_TIMESTAMP
+    )`,
+  );
+  app.locals.db = db;
+
+  app.listen(port, () => {
+    console.log(`Servidor rodando na porta ${port}`);
+  });
+}
+
+start().catch((err) => {
+  console.error('Falha ao iniciar o servidor:', err);
+  process.exit(1);
 });
