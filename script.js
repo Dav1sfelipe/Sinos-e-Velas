@@ -13,6 +13,46 @@ window.addEventListener('scroll', () => {
   lastScroll = currentScroll;
 });
 
+const collectionCarouselFrame = document.querySelector('.collection-carousel iframe');
+const collectionScrollStage = document.querySelector('.collection-scroll-stage');
+const collectionCarousel = document.querySelector('.collection-carousel');
+if (collectionCarouselFrame && collectionScrollStage && collectionCarousel) {
+  let carouselScrollScheduled = false;
+
+  const syncCarouselWithScroll = () => {
+    if (carouselScrollScheduled) {
+      return;
+    }
+
+    carouselScrollScheduled = true;
+    window.requestAnimationFrame(() => {
+      carouselScrollScheduled = false;
+      const stageRect = collectionScrollStage.getBoundingClientRect();
+      const stickyTop = Number.parseFloat(getComputedStyle(collectionCarousel).top) || 0;
+      const animationLeadDistance = Math.max(
+        160,
+        Math.min(window.innerHeight * 0.36, 320),
+      );
+      const scrollDistance = collectionScrollStage.offsetHeight - collectionCarouselFrame.offsetHeight;
+      const animationDistance = scrollDistance + animationLeadDistance;
+      const progress =
+        animationDistance > 0
+          ? (stickyTop + animationLeadDistance - stageRect.top) / animationDistance
+          : 0;
+
+      collectionCarouselFrame.contentWindow.postMessage(
+        { type: 'sinos-carousel-scroll', progress },
+        window.location.origin,
+      );
+    });
+  };
+
+  window.addEventListener('scroll', syncCarouselWithScroll, { passive: true });
+  window.addEventListener('resize', syncCarouselWithScroll);
+  collectionCarouselFrame.addEventListener('load', syncCarouselWithScroll);
+  syncCarouselWithScroll();
+}
+
 // Mobile menu toggle
 const menuToggle = document.querySelector('.menu-toggle');
 const navMenu = document.querySelector('.nav-menu');

@@ -34,8 +34,9 @@ if (process.env.TRUST_PROXY_HOPS !== undefined) {
 
 app.disable('x-powered-by');
 app.use((req, res, next) => {
+  const isCarouselDocument = req.path === '/animation/carrossel';
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('X-Frame-Options', isCarouselDocument ? 'SAMEORIGIN' : 'DENY');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   res.setHeader(
@@ -44,12 +45,14 @@ app.use((req, res, next) => {
       "default-src 'self'",
       "base-uri 'self'",
       "form-action 'self'",
-      "frame-ancestors 'none'",
+      isCarouselDocument ? "frame-ancestors 'self'" : "frame-ancestors 'none'",
       "object-src 'none'",
       "img-src 'self' data: https:",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com",
       "font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com",
-      "script-src 'self' https://cdnjs.cloudflare.com",
+      isCarouselDocument
+        ? "script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com"
+        : "script-src 'self' https://cdnjs.cloudflare.com",
       "media-src 'self' https://assets.mixkit.co",
       "connect-src 'self'",
     ].join('; '),
@@ -61,6 +64,9 @@ app.use(express.json({ limit: '10kb' }));
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 app.get(['/index.html', '/colecao.html', '/styless.css', '/script.js'], (req, res, next) =>
   res.sendFile(path.join(__dirname, req.path.slice(1)), next),
+);
+app.get('/animation/carrossel', (req, res, next) =>
+  res.sendFile(path.join(__dirname, 'ANIMAÇÃO', 'Sinos Velas · Carrossel.html'), next),
 );
 app.use(
   '/assets',
