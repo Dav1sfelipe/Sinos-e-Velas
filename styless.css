@@ -62,13 +62,13 @@ video {
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 20px 0;
+  padding: 4px 0;
   transition: var(--transition-smooth);
 }
 
 .navbar.scrolled {
   background: rgba(250, 248, 245, 0.95);
-  padding: 15px 0;
+  padding: 3px 0;
   box-shadow: 0 4px 20px rgba(74, 72, 69, 0.08);
 }
 
@@ -84,13 +84,13 @@ video {
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .logopng {
-  width: 63px;
+  width: 21px;
   height: auto;
-  margin-right: 8px;
+  margin-right: 0;
 }
 
 .logopng img {
@@ -201,9 +201,10 @@ video {
 .hero-card {
   position: relative;
   top: 55px;
-  padding: 60px 80px;
+  width: 85vw;
+  max-width: 580px;
+  padding: 52px 68px;
   border-radius: 20px;
-  max-width: 700px;
   background: rgba(250, 248, 245, 0.3);
   transform: translateX(62px);
 }
@@ -221,18 +222,18 @@ video {
 
 .hero-title {
   font-family: var(--font-serif);
-  font-size: 64px;
+  font-size: 54px;
   font-weight: 400;
   line-height: 1.2;
   color: var(--color-dark-gray);
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   letter-spacing: -1px;
 }
 
 .hero-subtitle {
-  font-size: 18px;
+  font-size: 15px;
   color: #5b5246;
-  margin-bottom: 40px;
+  margin-bottom: 34px;
   font-weight: 300;
   letter-spacing: 0.5px;
 }
@@ -240,10 +241,10 @@ video {
 .cta-button {
   background: var(--color-gold-matte);
   color: var(--color-off-white);
-  padding: 16px 48px;
+  padding: 14px 41px;
   border: none;
   border-radius: 50px;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -346,6 +347,18 @@ video {
   background: var(--color-sand);
 }
 
+.collection-scroll-stage {
+  position: relative;
+  height: 260vh;
+  height: 260svh;
+}
+
+.collection-scroll-stage .collection-carousel {
+  position: sticky;
+  top: 100px;
+  z-index: 1;
+}
+
 .section-description {
   text-align: center;
   max-width: 600px;
@@ -353,6 +366,19 @@ video {
   font-size: 16px;
   color: var(--color-warm-gray);
   line-height: 1.7;
+}
+
+.collection-carousel {
+  width: 100%;
+  overflow: hidden;
+}
+
+.collection-carousel iframe {
+  display: block;
+  width: 100%;
+  height: 600px;
+  border: 0;
+  overflow: hidden;
 }
 
 .products-grid {
@@ -931,6 +957,14 @@ video {
   .hero-image video {
     animation: none;
   }
+
+  .collection-scroll-stage {
+    height: auto;
+  }
+
+  .collection-scroll-stage .collection-carousel {
+    position: static;
+  }
 }
 
 .fade-in {
@@ -961,6 +995,10 @@ video {
 }
 
 @media (max-width: 768px) {
+  .collection-carousel iframe {
+    height: 560px;
+  }
+
   .nav-menu {
     position: fixed;
     top: 0;
@@ -986,16 +1024,16 @@ video {
   }
 
   .hero-title {
-    font-size: 42px;
+    font-size: 36px;
   }
 
   .hero-subtitle {
-    font-size: 16px;
+    font-size: 14px;
   }
 
   .hero-card {
-    padding: 40px 24px;
-    transform: translateX(24px);
+    padding: 34px 20px;
+    transform: none;
   }
 
   .product-info {
@@ -1039,12 +1077,16 @@ video {
 }
 
 @media (max-width: 480px) {
+  .collection-carousel iframe {
+    height: 560px;
+  }
+
   .hero-title {
-    font-size: 32px;
+    font-size: 27px;
   }
 
   .hero-subtitle {
-    font-size: 15px;
+    font-size: 13px;
   }
 
   .section-title {
@@ -1052,7 +1094,11 @@ video {
   }
 
   .hero-card {
-    padding: 32px 20px;
+    padding: 27px 17px;
+  }
+
+  .hero .cta-button {
+    padding: 14px 16px;
   }
 
   .section-description {
