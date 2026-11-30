@@ -996,7 +996,11 @@ video {
 
 @media (max-width: 768px) {
   .collection-carousel iframe {
-    height: 560px;
+    height: min(560px, 78svh);
+  }
+
+  .collection-scroll-stage .collection-carousel {
+    top: 16px;
   }
 
   .nav-menu {
@@ -1078,7 +1082,7 @@ video {
 
 @media (max-width: 480px) {
   .collection-carousel iframe {
-    height: 560px;
+    height: min(560px, 78svh);
   }
 
   .hero-title {
