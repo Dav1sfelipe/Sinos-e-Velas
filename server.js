@@ -34,7 +34,8 @@ if (process.env.TRUST_PROXY_HOPS !== undefined) {
 
 app.disable('x-powered-by');
 app.use((req, res, next) => {
-  const isCarouselDocument = req.path === '/animation/carrossel';
+  const isCarouselDocument =
+    req.path === '/animation/carrossel' || req.path === '/animation/carrossel/index.html';
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', isCarouselDocument ? 'SAMEORIGIN' : 'DENY');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -62,11 +63,11 @@ app.use((req, res, next) => {
 app.use(express.json({ limit: '10kb' }));
 
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
-app.get(['/index.html', '/colecao.html', '/styless.css', '/script.js'], (req, res, next) =>
-  res.sendFile(path.join(__dirname, req.path.slice(1)), next),
+app.get(['/index.html', '/colecao.html', '/styless.css', '/script.js'], (req, res) =>
+  res.sendFile(path.join(__dirname, req.path.slice(1))),
 );
-app.get('/animation/carrossel', (req, res, next) =>
-  res.sendFile(path.join(__dirname, 'ANIMAÇÃO', 'Sinos Velas · Carrossel.html'), next),
+app.get('/animation/carrossel', (req, res) =>
+  res.sendFile(path.join(__dirname, 'ANIMAÇÃO', 'Sinos Velas · Carrossel.html')),
 );
 app.use(
   '/assets',
@@ -74,7 +75,10 @@ app.use(
 );
 app.use(
   '/animation',
-  express.static(path.join(__dirname, 'ANIMAÇÃO'), { dotfiles: 'deny', index: false }),
+  express.static(path.join(__dirname, 'ANIMAÇÃO', 'animation'), {
+    dotfiles: 'deny',
+    index: false,
+  }),
 );
 
 const subscribeLimiter = rateLimit({
