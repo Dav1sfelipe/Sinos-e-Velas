@@ -1,15 +1,15 @@
 // ===== Configuração =====
-// Endereço que recebe o cadastro da newsletter.
-// '/subscribe' só existe se você tiver um servidor próprio (como no localhost:3000).
-// No GitHub Pages, troque por um serviço de formulário, ex.: 'https://formspree.io/f/SEU_ID'
-const NEWSLETTER_ENDPOINT = '/subscribe';
+// Cadastro da newsletter:
+// - Deixe vazio para abrir o WhatsApp com o nome e o e-mail já preenchidos (funciona no GitHub Pages).
+// - Ou cole aqui o endereço de um serviço de formulário, ex.: 'https://formspree.io/f/SEU_ID'
+const NEWSLETTER_ENDPOINT = '';
 const WHATSAPP_NUMBER = '5511963437508';
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ===== Navbar: fundo ao rolar =====
+// ===== Navbar: reforço do fundo ao rolar =====
 const navbar = document.querySelector('.navbar');
-const onScroll = () => navbar && navbar.classList.toggle('scrolled', window.scrollY > 100);
+const onScroll = () => navbar && navbar.classList.toggle('scrolled', window.scrollY > 40);
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
@@ -31,24 +31,15 @@ if (menuToggle && navMenu) {
   document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
 }
 
-// ===== Rolagem suave para âncoras (com desconto da navbar) =====
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener('click', (e) => {
-    const target = document.querySelector(anchor.getAttribute('href'));
-    if (!target) return;
-    e.preventDefault();
-    window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
-  });
-});
+// A rolagem suave das âncoras agora é feita só pelo CSS (scroll-behavior + scroll-padding-top).
 
-document.querySelectorAll('.cta-button').forEach((button) => {
-  if (button.textContent.includes('Explorar')) {
-    button.addEventListener('click', () => {
-      const collection = document.querySelector('#collection');
-      if (collection) window.scrollTo({ top: collection.offsetTop - 80, behavior: 'smooth' });
-    });
-  }
-});
+// ===== Vídeos: respeita "reduzir movimento" =====
+if (prefersReducedMotion) {
+  document.querySelectorAll('.hero-image video').forEach((v) => {
+    v.removeAttribute('autoplay');
+    v.pause();
+  });
+}
 
 // ===== Carrossel (iframe) sincronizado com a rolagem =====
 const carouselFrame = document.querySelector('.collection-carousel iframe');
@@ -80,11 +71,11 @@ if (carouselFrame && carouselStage && carouselBox) {
   syncCarousel();
 }
 
-// ===== Revelar elementos ao rolar =====
+// ===== Revelar elementos ao rolar (discreto) =====
 // A classe "reveal" é adicionada por aqui: sem JS, o conteúdo continua visível.
 if (!prefersReducedMotion && 'IntersectionObserver' in window) {
   const targets = document.querySelectorAll(
-    '.section-label, .section-title, .about-text p, .feature-item, .testimonial-card, ' +
+    '.section .section-title, .about-figure, .feature-item, .testimonial-card, ' +
       '.newsletter-form-wrapper, .products-grid .product-card, .subsection-title',
   );
 
@@ -95,8 +86,7 @@ if (!prefersReducedMotion && 'IntersectionObserver' in window) {
         const el = entry.target;
         el.classList.add('is-visible');
         revealObserver.unobserve(el);
-        // Remove as classes depois do efeito para não brigar com o hover dos cards
-        setTimeout(() => el.classList.remove('reveal', 'is-visible'), 1200);
+        setTimeout(() => el.classList.remove('reveal', 'is-visible'), 1000);
       });
     },
     { threshold: 0.12, rootMargin: '0px 0px -60px 0px' },
@@ -106,7 +96,7 @@ if (!prefersReducedMotion && 'IntersectionObserver' in window) {
     // Só esconde o que ainda está abaixo da tela
     if (el.getBoundingClientRect().top < window.innerHeight) return;
     el.classList.add('reveal');
-    el.style.transitionDelay = `${(i % 3) * 90}ms`;
+    el.style.transitionDelay = `${(i % 3) * 80}ms`;
     revealObserver.observe(el);
   });
 }
@@ -119,28 +109,14 @@ document.querySelectorAll('a[data-whatsapp]').forEach((link) => {
   link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 });
 
-// ===== Efeito 3D nos depoimentos (só com mouse) =====
-if (!prefersReducedMotion && window.matchMedia('(hover: hover)').matches) {
-  document.querySelectorAll('.testimonial-card').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      const rotateX = (e.clientY - r.top - r.height / 2) / 25;
-      const rotateY = (r.width / 2 - (e.clientX - r.left)) / 25;
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
-}
-
 // ===== Vídeo da seção sensorial: pausa fora da tela =====
 const sensoryVideo = document.querySelector('.background-video');
 if (sensoryVideo && 'IntersectionObserver' in window) {
+  if (prefersReducedMotion) sensoryVideo.pause();
   new IntersectionObserver(
     (entries) =>
       entries.forEach((entry) => {
-        if (entry.isIntersecting) sensoryVideo.play().catch(() => {});
+        if (entry.isIntersecting && !prefersReducedMotion) sensoryVideo.play().catch(() => {});
         else sensoryVideo.pause();
       }),
     { threshold: 0.25 },
@@ -156,7 +132,7 @@ if (newsletterForm) {
 
   emailInput.addEventListener('blur', () => {
     const invalid = emailInput.value && !emailRegex.test(emailInput.value);
-    emailInput.style.borderColor = invalid ? '#D8727F' : '';
+    emailInput.setAttribute('aria-invalid', invalid ? 'true' : 'false');
   });
 
   newsletterForm.addEventListener('submit', async (e) => {
@@ -164,6 +140,16 @@ if (newsletterForm) {
     const { name, email } = Object.fromEntries(new FormData(newsletterForm));
     const button = newsletterForm.querySelector('button[type="submit"]');
     const originalText = button.textContent;
+
+    // Sem endpoint configurado: abre o WhatsApp com o cadastro pronto para enviar
+    if (!NEWSLETTER_ENDPOINT) {
+      const text = `Olá! Quero receber as novidades da Sinos e Velas.\nNome: ${name}\nE-mail: ${email}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      messageBox.textContent = 'Abrimos o WhatsApp para você enviar o cadastro. Obrigada!';
+      messageBox.style.color = '#0B6049';
+      newsletterForm.reset();
+      return;
+    }
 
     messageBox.textContent = '';
     button.textContent = 'Enviando...';
@@ -178,21 +164,18 @@ if (newsletterForm) {
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || 'Não foi possível concluir o cadastro agora.');
 
-      button.textContent = '✓ Cadastrado com sucesso!';
-      button.style.background = '#6B8E23';
+      button.textContent = 'Cadastrado com sucesso';
       newsletterForm.reset();
       messageBox.textContent = result.message || 'Cadastro concluído com sucesso!';
-      messageBox.style.color = '#27632a';
+      messageBox.style.color = '#0B6049';
     } catch (error) {
       button.textContent = 'Erro ao enviar';
-      button.style.background = '#D8727F';
       messageBox.textContent = `${error.message} Se preferir, fale conosco pelo WhatsApp.`;
       messageBox.style.color = '#8b1a1a';
     }
 
     setTimeout(() => {
       button.textContent = originalText;
-      button.style.background = '';
       button.disabled = false;
     }, 3000);
   });
