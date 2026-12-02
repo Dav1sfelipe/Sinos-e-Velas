@@ -75,7 +75,7 @@ app.use(
 );
 app.use(
   '/animation',
-  express.static(path.join(__dirname, 'ANIMAÇÃO', 'animation'), {
+  express.static(path.join(__dirname, 'animation'), {
     dotfiles: 'deny',
     index: false,
   }),
