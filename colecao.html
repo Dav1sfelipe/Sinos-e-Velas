@@ -3,27 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="assets/Capturar-removebg-preview.png">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <title>Coleção | Sinos e Velas</title>
     <meta name="description" content="Velas, sabonetes e perfumes artesanais da Sinos e Velas.">
-    <meta name="theme-color" content="#faf8f5">
+    <meta name="theme-color" content="#FBF6F1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300;400;500&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styless.css">
 </head>
 <body>
-    <nav class="navbar glass-effect">
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+    <nav class="navbar" aria-label="Principal">
         <div class="nav-container">
-            <div class="brand">
-                <div class="logopng"><img src="assets/Capturar-removebg-preview.png" alt="Logo"></div>
-                <div class="logo">SINOS E VELAS</div>
-            </div>
+            <a class="brand" href="index.html#hero" aria-label="Sinos e Velas — início">
+                <img src="assets/logo-sinos-e-velas.png" alt="" width="30" height="46">
+                <span class="logo">Sinos e Velas</span>
+            </a>
             <ul class="nav-menu">
                 <li><a href="index.html#hero">Início</a></li>
                 <li><a href="index.html#about">Nossa Arte</a></li>
-                <li><a href="index.html#collection">Coleção</a></li>
+                <li><a href="colecao.html" aria-current="page">Coleção</a></li>
                 <li><a href="index.html#testimonials">Depoimentos</a></li>
                 <li><a href="index.html#newsletter">Contato</a></li>
             </ul>
@@ -31,181 +33,225 @@
         </div>
     </nav>
 
-    <section class="collection">
+    <main id="main">
+    <header class="page-head">
         <div class="container">
-            <h2 class="section-title">Coleção Sinos e Velas</h2>
-            <div class="interactive-section">
-                <div class="interactive-box">
-                    <a class="btn-interactive" id="btn-contact" href="https://wa.me/5511963437508?text=Olá%21%20Gostaria%20de%20saber%20mais%20sobre%20os%20produtos." target="_blank" rel="noopener noreferrer">Fale Conosco</a>
-                </div>
-            </div>
+            <h1 class="page-title">Coleção Sinos e Velas</h1>
             <p class="section-description">Explore nossa coleção de velas, sabonetes e perfumes artesanais.</p>
+            <a class="btn btn-wa" id="btn-contact" href="https://wa.me/5511963437508?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20os%20produtos." target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> Fale conosco</a>
+        </div>
+    </header>
 
-            <!-- Sessão Interativa -->
+    <nav class="category-nav" aria-label="Categorias">
+        <ul>
+            <li><a href="#assinatura">Velas de assinatura</a></li>
+            <li><a href="#velas">Mais velas</a></li>
+            <li><a href="#sabonetes">Sabonetes</a></li>
+            <li><a href="#perfumes">Perfumes</a></li>
+            <li><a href="#personalizados">Personalizados</a></li>
+        </ul>
+    </nav>
 
-                        <div class="products-grid">
+    <div class="catalog">
+        <div class="container">
+            <section class="catalog-section" id="assinatura">
+                <h2 class="subsection-title">Velas de assinatura</h2>
+            <div class="products-grid">
                 <div class="product-card product-card-vela-chiclete">
-                    <div class="product-image"><img src="assets/vela-chiclete-com-maracuja.jpg" alt="Vela chiclete com maracujá" loading="lazy"></div>
+                    <div class="product-image"><img src="assets/vela-chiclete-com-maracuja.jpg" alt="Vela chiclete com maracujá" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <h3>Vela chiclete com maracujá</h3>
                         <p>Vela decorada com girassóis de cera.</p>
-                        <a class="product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+                        <a class="btn btn-outline product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir pelo WhatsApp</a>
                     </div>
                 </div>
                 <div class="product-card product-card-vela-coco">
-                    <div class="product-image"><img src="assets/vela-coco.jpg" alt="Vela de coco" loading="lazy"></div>
+                    <div class="product-image"><img src="assets/vela-coco.jpg" alt="Vela de coco" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <h3>Vela de coco</h3>
                         <p>Vela em casca de coco com canela em pau.</p>
-                        <a class="product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+                        <a class="btn btn-outline product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir pelo WhatsApp</a>
                     </div>
                 </div>
                 <div class="product-card product-card-vela-morango">
-                    <div class="product-image"><img src="assets/vela-morango.jpg" alt="Vela de morango" loading="lazy"></div>
+                    <div class="product-image"><img src="assets/vela-morango.jpg" alt="Vela de morango" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <h3>Vela de morango</h3>
                         <p>Vela com morangos e calda de cera.</p>
-                        <a class="product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+                        <a class="btn btn-outline product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir pelo WhatsApp</a>
                     </div>
                 </div>
             </div>
-
-            <h3 class="subsection-title">Mais velas artesanais</h3>
-
+            </section>
+            <section class="catalog-section" id="velas">
+                <h2 class="subsection-title">Mais velas artesanais</h2>
             <div class="products-grid products-grid-4">
                 <div class="product-card product-card-vela-aromatica">
-                    <div class="product-image"><img src="assets/vela-aromatica.jpg" alt="Vela de café com canela" loading="lazy"></div>
+                    <div class="product-image"><img src="assets/vela-aromatica.jpg" alt="Vela de café com canela" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <h3>Vela de café com canela</h3>
                         <p>Vela com chantilly de cera, canela em pau e grãos de café.</p>
-                        <a class="product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+                        <a class="btn btn-outline product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir pelo WhatsApp</a>
                     </div>
                 </div>
                 <div class="product-card product-card-vela-pipoca">
-                    <div class="product-image"><img src="assets/vela-pipoca.jpg" alt="Vela pipoca" loading="lazy"></div>
+                    <div class="product-image"><img src="assets/vela-pipoca.jpg" alt="Vela pipoca" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <h3>Vela pipoca</h3>
                         <p>Vela que imita um balde de pipoca.</p>
-                        <a class="product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+                        <a class="btn btn-outline product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir pelo WhatsApp</a>
                     </div>
                 </div>
                 <div class="product-card product-card-vela-amarela">
-                    <div class="product-image"><img src="assets/vela-amarela.jpg" alt="Vela flor amarela" loading="lazy"></div>
+                    <div class="product-image"><img src="assets/vela-amarela.jpg" alt="Vela flor amarela" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <h3>Vela flor amarela</h3>
                         <p>Vela com flor de cera em copo de vidro.</p>
-                        <a class="product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+                        <a class="btn btn-outline product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir pelo WhatsApp</a>
                     </div>
                 </div>
                 <div class="product-card product-card-vela-natal">
-                    <div class="product-image"><img src="assets/vela-natal.jpg" alt="Vela temática de Natal" loading="lazy"></div>
+                    <div class="product-image"><img src="assets/vela-natal.jpg" alt="Vela temática de Natal" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <h3>Vela temática de Natal</h3>
                         <p>Árvore de Natal e presentes de cera.</p>
-                        <a class="product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+                        <a class="btn btn-outline product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir pelo WhatsApp</a>
                     </div>
                 </div>
             </div>
-
-            <h3 class="subsection-title">Sabonetes artesanais</h3>
-
+            </section>
+            <section class="catalog-section" id="sabonetes">
+                <h2 class="subsection-title">Sabonetes artesanais</h2>
             <div class="products-grid products-grid-center">
-                <div class="product-card product-card-sabonete-maracuja centered-card">
-                    <div class="product-image"><img src="assets/sabonete-maracuja.jpg" alt="Sabonete de maracujá" loading="lazy"></div>
+                <div class="product-card product-card-sabonete-maracuja">
+                    <div class="product-image"><img src="assets/sabonete-maracuja.jpg" alt="Sabonete de maracujá" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <h3>Sabonete de maracujá</h3>
                         <p>Feito à mão, em pequenos lotes.</p>
-                        <a class="product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+                        <a class="btn btn-outline product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir pelo WhatsApp</a>
                     </div>
                 </div>
-                <div class="product-card product-card-cheiro-cacho centered-card">
-                    <div class="product-image"><img src="assets/cheiro-cacho.jpg" alt="Sabonete cacho" loading="lazy"></div>
+                <div class="product-card product-card-cheiro-cacho">
+                    <div class="product-image"><img src="assets/cheiro-cacho.jpg" alt="Sabonete cacho" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <h3>Sabonete cacho</h3>
                         <p>Sabonetes em bolinhas, amarrados em corda e embalados para presente.</p>
-                        <a class="product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+                        <a class="btn btn-outline product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir pelo WhatsApp</a>
                     </div>
                 </div>
-                <div class="product-card product-card-sabonete-laranja centered-card">
-                    <div class="product-image"><img src="assets/sabonete-laranja.jpg" alt="Sabonete laranja" loading="lazy"></div>
+                <div class="product-card product-card-sabonete-laranja">
+                    <div class="product-image"><img src="assets/sabonete-laranja.jpg" alt="Sabonete laranja" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <h3>Sabonete laranja</h3>
                         <p>Feito à mão, em pequenos lotes.</p>
-                        <a class="product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+                        <a class="btn btn-outline product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir pelo WhatsApp</a>
                     </div>
                 </div>
-                <div class="product-card product-card-reserva2 centered-card">
-                    <div class="product-image"><img src="assets/sabonete-chocolate.jpg" alt="Sabonete de chocolate" loading="lazy"></div>
+                <div class="product-card product-card-reserva2">
+                    <div class="product-image"><img src="assets/sabonete-chocolate.jpg" alt="Sabonete de chocolate" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <h3>Sabonete de chocolate</h3>
                         <p>Sabonete de glicerina feito à mão.</p>
-                        <a class="product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+                        <a class="btn btn-outline product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir pelo WhatsApp</a>
                     </div>
                 </div>
-                <div class="product-card product-card-reserva3 centered-card">
-                    <div class="product-image"><img src="assets/sabonete-rosa.jpg" alt="Sabonete coração" loading="lazy"></div>
+                <div class="product-card product-card-reserva3">
+                    <div class="product-image"><img src="assets/sabonete-rosa.jpg" alt="Sabonete coração" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <h3>Sabonete coração</h3>
                         <p>Feito à mão, em pequenos lotes.</p>
-                        <a class="product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+                        <a class="btn btn-outline product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir pelo WhatsApp</a>
                     </div>
                 </div>
             </div>
-
-            <h3 class="subsection-title">Perfumes artesanais</h3>
-
+            </section>
+            <section class="catalog-section" id="perfumes">
+                <h2 class="subsection-title">Perfumes artesanais</h2>
             <div class="products-grid">
                 <div class="product-card product-card-perfume-arabe">
-                    <div class="product-image"><img src="assets/perfume-arabe.jpg" alt="Perfume árabe" loading="lazy"></div>
+                    <div class="product-image"><img src="assets/perfume-arabe.jpg" alt="Perfume árabe" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <h3>Perfume árabe</h3>
                         <p>Feito à mão, em pequenos lotes.</p>
-                        <a class="product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+                        <a class="btn btn-outline product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir pelo WhatsApp</a>
                     </div>
                 </div>
-                <div class="product-card product-card-perfume-laço">
-                    <div class="product-image"><img src="assets/perfume-laco.jpg" alt="Perfume Laço" loading="lazy"></div>
+                <div class="product-card product-card-perfume-laco">
+                    <div class="product-image"><img src="assets/perfume-laco.jpg" alt="Perfume Laço" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <h3>Perfume Laço</h3>
                         <p>Feito à mão, em pequenos lotes.</p>
-                        <a class="product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+                        <a class="btn btn-outline product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir pelo WhatsApp</a>
                     </div>
                 </div>
                 <div class="product-card product-card-perfume-basico">
-                    <div class="product-image"><img src="assets/perfume-basico.jpg" alt="Perfume básico" loading="lazy"></div>
+                    <div class="product-image"><img src="assets/perfume-basico.jpg" alt="Perfume básico" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <h3>Perfume básico</h3>
                         <p>Feito à mão, em pequenos lotes.</p>
-                        <a class="product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+                        <a class="btn btn-outline product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir pelo WhatsApp</a>
                     </div>
                 </div>
             </div>
-
-            <h3 class="subsection-title">Sabonetes personalizados</h3>
-
+            </section>
+            <section class="catalog-section" id="personalizados">
+                <h2 class="subsection-title">Sabonetes personalizados</h2>
             <div class="products-grid products-grid-center">
-                <div class="product-card product-card-sabonete-lilo-e-stitch centered-card">
-                    <div class="product-image"><img src="assets/sabonete-lilo.jpg" alt="Sabonete Lilo &amp; Stitch" loading="lazy"></div>
+                <div class="product-card product-card-sabonete-lilo-e-stitch">
+                    <div class="product-image"><img src="assets/sabonete-lilo.jpg" alt="Sabonete Lilo &amp; Stitch" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <h3>Sabonete Lilo &amp; Stitch</h3>
                         <p>Sabonete personalizado com tema Lilo &amp; Stitch.</p>
-                        <a class="product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+                        <a class="btn btn-outline product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir pelo WhatsApp</a>
                     </div>
                 </div>
-                <div class="product-card product-card-sabonete-lilo-quadrado centered-card">
-                    <div class="product-image"><img src="assets/sabonete-lilo-quadrado.jpg" alt="Sabonete Lilo &amp; Stitch quadrado" loading="lazy"></div>
+                <div class="product-card product-card-sabonete-lilo-quadrado">
+                    <div class="product-image"><img src="assets/sabonete-lilo-quadrado.jpg" alt="Sabonete Lilo &amp; Stitch quadrado" loading="lazy" decoding="async"></div>
                     <div class="product-info">
                         <h3>Sabonete Lilo &amp; Stitch quadrado</h3>
                         <p>Sabonete personalizado em formato quadrado.</p>
-                        <a class="product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+                        <a class="btn btn-outline product-button" data-whatsapp href="https://wa.me/5511963437508" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir pelo WhatsApp</a>
                     </div>
                 </div>
             </div>
-
+            </section>
         </div>
-    </section>
+    </div>
+    </main>
 
-    <a class="whatsapp-float" href="https://wa.me/5511963437508?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="assets/logo-sinos-e-velas.png" alt="" width="43" height="64" loading="lazy">
+                    <div>
+                        <h3>Sinos e Velas</h3>
+                        <p>Velas artesanais que transformam ambientes em refúgios de bem-estar. Feito à mão, com amor.</p>
+                    </div>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contato</h4>
+                    <p><a href="mailto:hanny.ap@hotmail.com">hanny.ap@hotmail.com</a></p>
+                    <p><a href="https://wa.me/5511963437508" target="_blank" rel="noopener">(11) 96343-7508</a></p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/sinosevelass/" target="_blank" rel="noopener"><i class="fab fa-instagram" aria-hidden="true"></i> @sinosevelass</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Navegue</h4>
+                    <ul>
+                        <li><a href="index.html#about">Nossa Arte</a></li>
+                        <li><a href="colecao.html">Coleção completa</a></li>
+                        <li><a href="index.html#testimonials">Depoimentos</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Sinos e Velas. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    <a class="whatsapp-float" href="https://wa.me/5511963437508?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
     <script src="script.js"></script>
 </body>
 </html>
