@@ -4,9 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="assets/Capturar-removebg-preview.png">
-    <title>Sinos e Velas</title>
+    <title>Sinos e Velas | Velas artesanais de cera de coco</title>
+    <meta name="description" content="Velas artesanais feitas à mão em pequenos lotes, com cera de coco natural e fragrâncias exclusivas.">
+    <meta name="theme-color" content="#faf8f5">
+    <meta property="og:title" content="Sinos e Velas">
+    <meta property="og:description" content="Velas artesanais que transformam ambientes em refúgios de bem-estar.">
+    <meta property="og:image" content="https://dav1sfelipe.github.io/Sinos-e-Velas/assets/imagem-nova-site.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styless.css">
@@ -26,19 +31,15 @@
                 <li><a href="#testimonials">Depoimentos</a></li>
                 <li><a href="#newsletter">Contato</a></li>
             </ul>
-            <div class="menu-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+            <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <section id="hero" class="hero">
         <div class="hero-image">
-            <video autoplay muted playsinline aria-hidden="true">
-                <source src="/animation/PixVerse_V6_Image_Text_540P_Crie_uma_anima%C3%A7%C3%A3o_%20(2).mp4" type="video/mp4">
+            <video autoplay loop muted playsinline preload="auto" poster="animation/hero-poster.jpg" aria-hidden="true">
+                <source src="animation/hero.mp4" type="video/mp4">
             </video>
             <div class="hero-overlay"></div>
         </div>
@@ -93,7 +94,7 @@
             <div class="collection-scroll-stage">
                 <div class="collection-carousel">
                     <iframe
-                        src="/animation/carrossel"
+                        src="animation/carrossel/index.html"
                         title="Carrossel animado de velas Sinos e Velas"
                         loading="lazy"
                         scrolling="no"
@@ -136,8 +137,7 @@
                     <div class="testimonial-stars">★★★★★</div>
                     <p class="testimonial-text">"Frutas Amarelas transformou completamente meu espaço de meditação. A qualidade é incomparável e o aroma permanece perfeito por horas."</p>
                     <div class="testimonial-author">
-                        <div class="author-avatar">
-                        </div>
+                        <div class="author-avatar" aria-hidden="true">M</div>
                         <div class="author-info">
                             <h4>Marina Silva</h4>
                         </div>
@@ -148,8 +148,7 @@
                     <div class="testimonial-stars">★★★★★</div>
                     <p class="testimonial-text">"Presenteei minha mãe com a Morango do Amor e ela ficou encantada. A embalagem é linda e o produto é realmente premium."</p>
                     <div class="testimonial-author">
-                        <div class="author-avatar">
-                        </div>
+                        <div class="author-avatar" aria-hidden="true">R</div>
                         <div class="author-info">
                             <h4>Rafael Costa</h4>
                         </div>
@@ -160,8 +159,7 @@
                     <div class="testimonial-stars">★★★★★</div>
                     <p class="testimonial-text">"Lembranças de Cinema é uma das melhores fragrâncias. Uso no meu escritório e todos sempre perguntam sobre o aroma nostálgico."</p>
                     <div class="testimonial-author">
-                        <div class="author-avatar">
-                        </div>
+                        <div class="author-avatar" aria-hidden="true">C</div>
                         <div class="author-info">
                             <h4>Carolina Mendes</h4>
                         </div>
@@ -205,26 +203,27 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <div class=\footer-brand\>
+                <div class="footer-brand">
                     <h3>SINOS E VELAS</h3>
                     <p>Velas artesanais que transformam ambientes em refúgios de bem-estar.</p>
                 </div>
                 
-                <div class=\footer-contact\>
+                <div class="footer-contact">
                     <h4>Contato</h4>
                     <p>hanny.ap@hotmail.com</p>
                     <p>(11) 96343-7508</p>
-                    <div class=\social-links\>
+                    <div class="social-links">
                         
                         <a href="https://www.instagram.com/sinosevelass/" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
                     </div>
                 </div>
             </div>
-            <div class=\footer-bottom\>
+            <div class="footer-bottom">
                 <p>&copy; 2026 Sinos e Velas. Todos os direitos reservados.</p>
             </div>
         </div>
     </footer>
+    <a class="whatsapp-float" href="https://wa.me/5511963437508?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><i class="fab fa-whatsapp"></i></a>
     <script src="script.js"></script>
 </body>
 </html>

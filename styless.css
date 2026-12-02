@@ -88,7 +88,7 @@ video {
 }
 
 .logopng {
-  width: 21px;
+  width: 30px;
   height: auto;
   margin-right: 0;
 }
@@ -568,7 +568,7 @@ video {
 .sensory-text p {
   font-size: 18px;
   line-height: 1.8;
-  color: var(--color --color-dark-gray);
+  color: var(--color-off-white);
   font-weight: 300;
 }
 
@@ -833,7 +833,7 @@ video {
 /* Footer */
 .footer {
   background: var(--color-dark-gray);
-  padding: 7px 0 15px;
+  padding: 72px 0 24px;
   color: var(--color-sand);
 }
 
@@ -967,10 +967,6 @@ video {
   }
 }
 
-.fade-in {
-  opacity: 0;
-  animation: fadeInUp 0.8s ease-out forwards;
-}
 
 /* Responsive Design */
 @media (max-width: 1024px) {
@@ -1307,3 +1303,63 @@ textarea {
 .btn-primary:hover {
   background: var(--color-gold-matte);
 }
+
+/* ===== Correções e melhorias ===== */
+.collection .section-label, .collection .section-title,
+.testimonials .section-label, .testimonials .section-title { text-align: center; }
+.subsection-title { font-family: var(--font-serif); font-size: 32px; font-weight: 500; text-align: center; margin: 80px 0 40px; }
+.product-info .product-button { margin-top: auto; align-self: flex-start; }
+.product-button { display: inline-block; text-decoration: none; text-align: center; }
+.sensory { background: #3a3733; }
+.sensory .section-label.light { color: var(--color-gold); }
+.author-avatar { display: grid; place-items: center; background: var(--color-sand); font-family: var(--font-serif); font-size: 24px; }
+
+.menu-toggle { background: none; border: 0; padding: 6px; position: relative; z-index: 1001; }
+.menu-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.active span:nth-child(2) { opacity: 0; }
+.menu-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.logopng img { animation: flicker 3.6s ease-in-out infinite; }
+@keyframes flicker {
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(201, 168, 106, 0.5)); }
+  30% { filter: drop-shadow(0 0 7px rgba(201, 168, 106, 0.9)); }
+  55% { filter: drop-shadow(0 0 4px rgba(201, 168, 106, 0.6)); }
+  75% { filter: drop-shadow(0 0 8px rgba(201, 168, 106, 0.85)); }
+}
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+.whatsapp-float {
+  position: fixed; right: 20px; bottom: 20px; z-index: 900;
+  width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #25d366; color: #fff; font-size: 28px; text-decoration: none;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+  transition: var(--transition-fast);
+}
+.whatsapp-float:hover { transform: scale(1.08); background: #128c7e; }
+
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--color-gold-matte); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .logopng img { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ===== Imagens e novos produtos ===== */
+.products-grid-center { flex-wrap: wrap; }
+@media (min-width: 1025px) { .products-grid.products-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; } }
+.products-grid-4 .product-info { padding: 24px; min-height: 0; }
+.products-grid-4 .product-info h3 { font-size: 24px; }
+.about-figure { max-width: 420px; margin: 0 auto 20px; }
+.about-figure img { width: 100%; border-radius: 16px; box-shadow: 0 18px 40px rgba(74, 72, 69, 0.18); }
+.product-info { min-height: 0; }
+.product-card-vela-chiclete img { object-position: center 35%; }
+.product-card-vela-aromatica img, .product-card-cheiro-cacho img, .product-card-perfume-arabe img,
+.product-card-perfume-laço img, .product-card-perfume-basico img { object-position: center 40%; }
+.product-card-vela-morango img { object-position: center 55%; }
+.product-card-sabonete-maracuja img { object-position: center 80%; }
+.product-card-reserva2 img { object-position: center 85%; }
+.product-card-reserva3 img { object-position: center 45%; }
+.product-card-sabonete-lilo-e-stitch img { object-position: center 75%; }
+.product-card-sabonete-lilo-quadrado img { object-position: center 70%; }
