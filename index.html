@@ -8,6 +8,8 @@
     <title>Sinos e Velas | Velas artesanais de cera de coco</title>
     <meta name="description" content="Velas artesanais feitas à mão em pequenos lotes, com cera de coco natural e fragrâncias exclusivas.">
     <meta name="theme-color" content="#FBF6F1">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dav1sfelipe.github.io/Sinos-e-Velas/">
     <meta property="og:title" content="Sinos e Velas">
     <meta property="og:description" content="Velas artesanais que transformam ambientes em refúgios de bem-estar.">
     <meta property="og:image" content="https://dav1sfelipe.github.io/Sinos-e-Velas/assets/vela-coco.jpg">
@@ -40,11 +42,10 @@
     <!-- Hero -->
     <section id="hero" class="hero">
         <div class="hero-image">
-            <video autoplay loop muted playsinline preload="auto" poster="animation/hero-poster.jpg" aria-hidden="true">
-                <source src="animation/hero.mp4" type="video/mp4">
-            </video>
+            <canvas class="hero-canvas" aria-hidden="true"></canvas>
             <div class="hero-overlay"></div>
         </div>
+        <button type="button" class="candle-toggle" hidden>Apagar a vela</button>
         <div class="hero-content">
             <div class="hero-copy">
                 <h1 class="hero-title">A luz que transforma o seu refúgio</h1>
@@ -103,7 +104,7 @@
                 <div class="collection-carousel">
                     <iframe
                         src="animation/carrossel/index.html"
-                        title="Carrossel animado de velas Sinos e Velas"
+                        title="Carrossel de velas: clique em uma vela para ver na coleção"
                         loading="lazy"
                         scrolling="no"
                     ></iframe>
@@ -117,11 +118,9 @@
 
     <!-- Experiência sensorial -->
     <section id="sensory" class="sensory">
-        <div class="sensory-video">
-            <video autoplay loop muted playsinline class="background-video" aria-hidden="true">
-                <source src="https://assets.mixkit.co/videos/preview/mixkit-candle-flame-close-up-4265-large.mp4" type="video/mp4">
-            </video>
-        </div>
+        <figure class="sensory-figure">
+            <img src="assets/vela-aromatica.jpg" alt="Vela de café com canela, com chantilly de cera em copo de vidro" width="816" height="1200" loading="lazy" decoding="async">
+        </figure>
         <div class="sensory-text">
             <h2 class="section-title">Experiência sensorial</h2>
             <p>Observe a dança suave da chama, sinta o aroma envolvente e deixe-se levar pela textura cremosa da cera de coco derretendo lentamente. Cada vela Sinos e Velas é uma jornada sensorial única.</p>
@@ -216,6 +215,7 @@
         </div>
     </footer>
     <a class="whatsapp-float" href="https://wa.me/5511963437508?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+    <script src="animation/hero-vela.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

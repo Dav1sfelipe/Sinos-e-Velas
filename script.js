@@ -33,14 +33,6 @@ if (menuToggle && navMenu) {
 
 // A rolagem suave das âncoras agora é feita só pelo CSS (scroll-behavior + scroll-padding-top).
 
-// ===== Vídeos: respeita "reduzir movimento" =====
-if (prefersReducedMotion) {
-  document.querySelectorAll('.hero-image video').forEach((v) => {
-    v.removeAttribute('autoplay');
-    v.pause();
-  });
-}
-
 // ===== Carrossel (iframe) sincronizado com a rolagem =====
 const carouselFrame = document.querySelector('.collection-carousel iframe');
 const carouselStage = document.querySelector('.collection-scroll-stage');
@@ -109,18 +101,16 @@ document.querySelectorAll('a[data-whatsapp]').forEach((link) => {
   link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 });
 
-// ===== Vídeo da seção sensorial: pausa fora da tela =====
-const sensoryVideo = document.querySelector('.background-video');
-if (sensoryVideo && 'IntersectionObserver' in window) {
-  if (prefersReducedMotion) sensoryVideo.pause();
-  new IntersectionObserver(
-    (entries) =>
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && !prefersReducedMotion) sensoryVideo.play().catch(() => {});
-        else sensoryVideo.pause();
-      }),
-    { threshold: 0.25 },
-  ).observe(sensoryVideo);
+// ===== WhatsApp flutuante: some onde a página já mostra um botão de WhatsApp =====
+// No celular ele cobria o texto dos produtos (a regra visual está no CSS).
+const whatsappFloat = document.querySelector('.whatsapp-float');
+if (whatsappFloat && 'IntersectionObserver' in window) {
+  const onScreen = new Set();
+  const floatObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => (entry.isIntersecting ? onScreen.add(entry.target) : onScreen.delete(entry.target)));
+    whatsappFloat.classList.toggle('is-redundant', onScreen.size > 0);
+  });
+  document.querySelectorAll('.hero-actions, .contact-intro .btn, .page-head .btn, .catalog').forEach((el) => floatObserver.observe(el));
 }
 
 // ===== Newsletter =====

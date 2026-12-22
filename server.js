@@ -54,7 +54,7 @@ app.use((req, res, next) => {
       isCarouselDocument
         ? "script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com"
         : "script-src 'self' https://cdnjs.cloudflare.com",
-      "media-src 'self' https://assets.mixkit.co",
+      "media-src 'self'",
       "connect-src 'self'",
     ].join('; '),
   );
